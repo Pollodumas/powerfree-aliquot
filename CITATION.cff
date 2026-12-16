@@ -11,6 +11,7 @@ authors:
 version: "1.0"
 date-released: "2026-12-16"
 repository-code: "https://github.com/Pollodumas/powerfree-aliquot"
+url: "https://hexagonmath.org/2612.03049v1"
 license: Apache-2.0
 keywords:
   - "sum of proper divisors"
@@ -27,4 +28,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0007-2819-2365"
   year: 2026
   month: 12
-  notes: "Manuscript, not peer reviewed. With a Lean 4 formalization relative to two classical theorems."
+  url: "https://hexagonmath.org/2612.03049v1"
+  notes: "Manuscript, hexagon:2612.03049v1, not peer reviewed. With a Lean 4 formalization relative to two classical theorems."

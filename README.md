@@ -3,6 +3,7 @@
 Manuscript and Lean 4 development (`PowerfreeAliquot`).
 
 * Paper: [`paper/powerfree-aliquot.pdf`](paper/powerfree-aliquot.pdf), with its LaTeX source.
+  The same version is on Hexagon as [hexagon:2612.03049v1](https://hexagonmath.org/2612.03049v1).
 * Author: Joaquín Paz Marchese.  [Authorship](#authorship) says how the proof was found and who
   wrote what.
 
@@ -177,8 +178,9 @@ maintainer.
 
 ## How to cite
 
-See `CITATION.cff`.  The manuscript is not peer reviewed; please cite it as a manuscript, with the
-date of the version used.
+See `CITATION.cff`.  The manuscript is on Hexagon as hexagon:2612.03049v1,
+<https://hexagonmath.org/2612.03049v1>.  It is not peer reviewed; please cite it as a manuscript,
+with its Hexagon identifier and version.
 
 ## License
 

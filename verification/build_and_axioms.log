@@ -1,0 +1,100 @@
+$ rm -rf .lake/build && lake build      (2026-12-15; Lean 4.37.0, Mathlib v4.37.0)
+# Lines of the form "warning: ... imports `Mathlib...` ... consider adding `module`" were removed from this log:
+# they are emitted once per import and only say that these files do not use Lean's module system.
+
+⚠ [2817/2863] Built PowerfreeAliquot.Imports (818ms)
+⚠ [2818/2863] Ran PowerfreeAliquot.Imports:irArts
+⚠ [2819/2863] Built PowerfreeAliquot.SelectionFinset (6.1s)
+⚠ [2820/2863] Built PowerfreeAliquot.Selection (7.4s)
+⚠ [2821/2863] Ran PowerfreeAliquot.Selection:irArts
+⚠ [2822/2863] Ran PowerfreeAliquot.SelectionFinset:irArts
+⚠ [2823/2863] Built PowerfreeAliquot.Basic (1.7s)
+⚠ [2824/2863] Ran PowerfreeAliquot.Basic:irArts
+⚠ [2825/2863] Built PowerfreeAliquot.Statements (2.7s)
+⚠ [2826/2863] Built PowerfreeAliquot.Sums (3.3s)
+⚠ [2827/2863] Built PowerfreeAliquot.Reductions (5.0s)
+⚠ [2828/2863] Built PowerfreeAliquot.Area (8.6s)
+⚠ [2829/2863] Ran PowerfreeAliquot.Area:irArts
+⚠ [2830/2863] Ran PowerfreeAliquot.Reductions:irArts
+⚠ [2831/2863] Ran PowerfreeAliquot.Statements:irArts
+⚠ [2832/2863] Ran PowerfreeAliquot.Sums:irArts
+⚠ [2833/2863] Built PowerfreeAliquot.Slopes (4.8s)
+⚠ [2834/2863] Ran PowerfreeAliquot.Slopes:irArts
+⚠ [2835/2863] Built PowerfreeAliquot.Corollary (2.9s)
+⚠ [2836/2863] Ran PowerfreeAliquot.Corollary:irArts
+⚠ [2837/2863] Built PowerfreeAliquot.Counting (2.7s)
+⚠ [2838/2863] Ran PowerfreeAliquot.Counting:irArts
+⚠ [2839/2863] Built PowerfreeAliquot.Choice (4.3s)
+⚠ [2840/2863] Ran PowerfreeAliquot.Choice:irArts
+⚠ [2841/2863] Built PowerfreeAliquot.LargePrimes (4.3s)
+⚠ [2842/2863] Ran PowerfreeAliquot.LargePrimes:irArts
+⚠ [2843/2863] Built PowerfreeAliquot.MediumPrimes (5.4s)
+⚠ [2844/2863] Ran PowerfreeAliquot.MediumPrimes:irArts
+⚠ [2845/2863] Built PowerfreeAliquot.PropLarge (1.8s)
+⚠ [2846/2863] Ran PowerfreeAliquot.PropLarge:irArts
+⚠ [2847/2863] Built PowerfreeAliquot.Exceptional (2.7s)
+⚠ [2848/2863] Ran PowerfreeAliquot.Exceptional:irArts
+⚠ [2849/2863] Built PowerfreeAliquot.Chebyshev (1.5s)
+⚠ [2850/2863] Ran PowerfreeAliquot.Chebyshev:irArts
+⚠ [2851/2863] Built PowerfreeAliquot.Tail (5.7s)
+⚠ [2852/2863] Ran PowerfreeAliquot.Tail:irArts
+⚠ [2853/2863] Built PowerfreeAliquot.SmallPrimes (7.6s)
+⚠ [2854/2863] Ran PowerfreeAliquot.SmallPrimes:irArts
+⚠ [2855/2863] Built PowerfreeAliquot.Parameters (16s)
+⚠ [2856/2863] Ran PowerfreeAliquot.Parameters:irArts
+⚠ [2857/2863] Built PowerfreeAliquot.Main (4.6s)
+⚠ [2858/2863] Ran PowerfreeAliquot.Main:irArts
+⚠ [2859/2863] Built PowerfreeAliquot.Audit (2.3s)
+info: PowerfreeAliquot/Audit.lean:28:0: 'PowerfreeAliquot.sigma_one_eq_s_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:29:0: 'PowerfreeAliquot.s_mul_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:30:0: 'PowerfreeAliquot.det_dvd_of_dvd' depends on axioms: [propext, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:31:0: 'PowerfreeAliquot.not_dvd_sigma_one_of_primeFactors_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:32:0: 'PowerfreeAliquot.eq_of_mul_sigma_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:33:0: 'PowerfreeAliquot.eq_of_mul_s_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:34:0: 'PowerfreeAliquot.G_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:35:0: 'PowerfreeAliquot.G_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:36:0: 'PowerfreeAliquot.det_le_G_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:37:0: 'PowerfreeAliquot.card_le_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:38:0: 'PowerfreeAliquot.card_mul_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:41:0: 'PowerfreeAliquot.exists_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:42:0: 'PowerfreeAliquot.s_mul_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:43:0: 'PowerfreeAliquot.s_mul_le_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:46:0: 'PowerfreeAliquot.succ_dvd_sigma_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:47:0: 'PowerfreeAliquot.pow_dvd_s_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:48:0: 'PowerfreeAliquot.dvd_sigma_of_dvd_s_prime_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:49:0: 'PowerfreeAliquot.not_dvd_sigma_of_dvd_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:50:0: 'PowerfreeAliquot.not_dvd_sigma_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:51:0: 'PowerfreeAliquot.s_mul_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:52:0: 'PowerfreeAliquot.dvd_of_dvd_s_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:53:0: 'PowerfreeAliquot.dvd_sub_of_dvd_linear' depends on axioms: [propext, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:56:0: 'PowerfreeAliquot.isPowerFree_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:57:0: 'PowerfreeAliquot.pow_dvd_powerfulPart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:58:0: 'PowerfreeAliquot.conjecture_of_mainTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:61:0: 'PowerfreeAliquot.exists_selection_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:62:0: 'PowerfreeAliquot.exists_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:63:0: 'PowerfreeAliquot.card_large_primes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:64:0: 'PowerfreeAliquot.card_good_large_primes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:67:0: 'PowerfreeAliquot.card_smoothPart_gt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:68:0: 'PowerfreeAliquot.card_not_g2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:69:0: 'PowerfreeAliquot.card_not_g3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:70:0: 'PowerfreeAliquot.card_not_g4_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:73:0: 'PowerfreeAliquot.chebyshevDyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:74:0: 'PowerfreeAliquot.sum_inv_primes_Icc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:75:0: 'PowerfreeAliquot.sum_inv_nearPrimes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:78:0: 'PowerfreeAliquot.card_admissiblePrimes_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:79:0: 'PowerfreeAliquot.card_medium_primes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:82:0: 'PowerfreeAliquot.card_tailSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:83:0: 'PowerfreeAliquot.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:84:0: 'PowerfreeAliquot.tailEstimate_of_brunTitchmarsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:87:0: 'PowerfreeAliquot.abs_card_unsifted_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:88:0: 'PowerfreeAliquot.card_no_exact_prime_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:91:0: 'PowerfreeAliquot.mainTheorem_of_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PowerfreeAliquot/Audit.lean:92:0: 'PowerfreeAliquot.conjecture_of_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2860/2863] Ran PowerfreeAliquot.Audit:irArts
+⚠ [2861/2863] Built PowerfreeAliquot (870ms)
+⚠ [2862/2863] Ran PowerfreeAliquot:irArts
+Build completed successfully (2863 jobs).
+
+real	1m8.150s
+user	1m0.266s
+sys	0m7.180s

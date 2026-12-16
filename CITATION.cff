@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the manuscript below."
+title: "Powerfree sums of proper divisors: the squarefree and cubefree cases (manuscript and Lean 4 development)"
+type: software
+authors:
+  - family-names: "Paz Marchese"
+    given-names: "Joaquín"
+    email: "joaquin.pazmarchese@gmail.com"
+    country: "UY"
+version: "0.1.0"
+date-released: "2026-12-16"
+keywords:
+  - "sum of proper divisors"
+  - "aliquot function"
+  - "squarefree numbers"
+  - "powerfree numbers"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Powerfree sums of proper divisors: the squarefree and cubefree cases"
+  authors:
+    - family-names: "Paz Marchese"
+      given-names: "Joaquín"
+  year: 2026
+  month: 12
+  notes: "Manuscript, not peer reviewed. With a Lean 4 formalization relative to two classical theorems."

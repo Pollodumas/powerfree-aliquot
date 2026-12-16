@@ -1,0 +1,942 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Powerfree sums of proper divisors: the squarefree and cubefree cases},pdfauthor={Joaquin Paz Marchese}}
+
+% ---------------------------------------------------------------------------
+% AUTHOR DATA.
+\newcommand{\authorname}{Joaqu\'in Paz Marchese}
+\newcommand{\authorshort}{J. Paz Marchese}
+\newcommand{\authoraddress}{Uruguay}
+\newcommand{\authoremail}{joaquin.pazmarchese@gmail.com}
+% AI SYSTEMS named in the statement of AI usage.
+\newcommand{\proofmodel}{OpenAI's GPT-6.3 Astra, used through ChatGPT at its two highest
+reasoning levels (labelled Pro and Ultra)}
+\newcommand{\secondreader}{Gemini~4~Neon (Google)}
+% ---------------------------------------------------------------------------
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture (Pollack and Singha Roy)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Powerfree sums of proper divisors]{Powerfree sums of proper divisors:\\ the squarefree and cubefree cases}
+\author[\authorshort]{\authorname}
+\address{\authoraddress}
+\email{\authoremail}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 11N37; Secondary 11A25, 11N64}
+\keywords{Sum of proper divisors, aliquot function, squarefree numbers, powerfree numbers}
+
+\begin{document}
+
+\begin{abstract}
+Let $s(n)=\sigma(n)-n$ denote the sum of the proper divisors of $n$. Pollack and Singha Roy
+conjectured that, for each fixed $k\ge 2$, the equivalence ``$n$ is $k$-free if and only if $s(n)$
+is $k$-free'' holds on a set of integers of asymptotic density $1$, and they proved this for
+$k\ge 4$. We prove it for every $k\ge 2$, in the stronger form that the powerful parts of $n$ and
+of $s(n)$ coincide for almost all $n$. The new ingredient is a count of lattice points by area.
+Writing $n=AB$ with $A$ a product of large primes, the points $(A,s(A))$ that belong to a fixed
+cofactor $B$ and a fixed prime $r$ with $r^2\mid s(n)$ have pairwise determinants that are nonzero
+multiples of $r^2$, and $A$ can be chosen so that they lie in a very thin rectangle. The proof
+was found by an AI system, working within the author's research on aliquot sequences; see the
+statement of AI usage at the end of the paper. The proof has been formalized in Lean~4 relative to two classical results, the Brun--Titchmarsh inequality and
+Dirichlet's theorem on primes in arithmetic progressions, which enter as explicit hypotheses.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a positive integer $n$ let $\sigma(n)$ be the sum of the divisors of $n$ and let
+$s(n)=\sigma(n)-n$ be the sum of its proper divisors. Fix an integer $k\ge 2$. An integer is called
+\emph{$k$-free} if it is not divisible by the $k$th power of a prime. By a classical theorem of
+Gegenbauer the $k$-free integers have asymptotic density $1/\zeta(k)$. Pollack and Singha
+Roy~\cite{PSR22} studied how often $s(n)$ is $k$-free and proposed the following.
+
+\begin{conjecture}
+Fix $k\ge 2$. On a set of integers $n$ of asymptotic density $1$,
+\[
+  n \text{ is $k$-free} \iff s(n) \text{ is $k$-free}.
+\]
+\end{conjecture}
+
+This is Conjecture~1.1 of~\cite{PSR22}. The main theorem of~\cite{PSR22} establishes it for every
+$k\ge 4$. The cases $k=2$ and $k=3$ were left open, and they are still described as conjectural
+in~\cite{BCDDT24}; we are not aware of any later work settling them. As observed in~\cite{PSR22}, the conjecture would follow for all $k\ge 2$ from a
+general conjecture of Erd\H{o}s, Granville, Pomerance and Spiro~\cite{EGPS90}, according to which the
+preimage under $s$ of a set of density zero has density zero; very little is known in that direction
+\cite{PPT18}. It is also noted in~\cite{PSR22} that the arguments of Luca and
+Pomerance~\cite{LP15} show that $s(n)$ is squarefree on a set of positive lower density.
+
+In this paper we prove the conjecture for all $k\ge 2$. For a positive integer $m$ write
+$v_p(m)$ for the exponent of the prime $p$ in $m$, and let
+\[
+  \PP(m)=\prod_{p\,:\,v_p(m)\ge 2}p^{v_p(m)}
+\]
+be the \emph{powerful part} of $m$. Thus $m$ is $k$-free exactly when all the exponents in $\PP(m)$
+are smaller than $k$.
+
+\begin{theorem}\label{thm:main}
+As $X\to\infty$, the number of integers $2\le n\le X$ with $\PP(s(n))\ne\PP(n)$ is $o(X)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:psr}
+For every fixed $k\ge 2$, the set of integers $n$ for which
+``$n$ is $k$-free $\iff$ $s(n)$ is $k$-free'' has asymptotic density $1$. In particular the
+set of $n$ for which $s(n)$ is $k$-free has asymptotic density $1/\zeta(k)$.
+\end{corollary}
+
+It is known since Alaoglu and Erd\H{o}s~\cite{AE44} that $\sigma(n)$ is divisible by every fixed
+integer for almost all $n$, so that $n$ and $s(n)$ are divisible by the same small prime powers for
+almost all $n$. The content of Theorem~\ref{thm:main} is therefore the following statement about
+large primes.
+
+\begin{theorem}\label{thm:tail}
+There is an absolute constant $C$ such that, for every integer $K\ge 2$,
+\[
+  \limsup_{X\to\infty}\ \frac1X\,\#\bigl\{\,2\le n\le X:\ r^2\mid s(n)\ \text{for some prime } r>K\,\bigr\}
+  \ \le\ \frac{C}{K^{1/3}}.
+\]
+One can take $C=168$.
+\end{theorem}
+
+\subsection*{The method}
+The argument of~\cite{PSR22} for large moduli runs as follows. Write $n=AB$ with $\gcd(A,B)=1$ and
+$A$ squarefree. If $d\mid s(n)$ and $\gcd(A\sigma(B),d)=1$, then $\sigma(A)/A\equiv B/\sigma(B)
+\pmod d$, so that any two admissible values $A_1,A_2$ belonging to the same $B$ satisfy
+$\sigma(A_1)A_2\equiv A_1\sigma(A_2)\pmod d$. In~\cite{PSR22} the divisor $A$ is chosen with
+$\sigma(A)<d^{1/2}$; then the difference $\sigma(A_1)A_2-A_1\sigma(A_2)$ is smaller than $d$ in
+absolute value, hence it vanishes, and a theorem of Wirsing~\cite{Wir59} bounds the number of $A$
+with a prescribed value of $\sigma(A)/A$. The saving obtained in this way is a factor $d^{1/4}$,
+which, summed over $d=p^k$, is sufficient only when $k\ge 4$. (A similar vanishing device is used in
+recent work on amicable numbers~\cite{Pol26}.)
+
+We keep the congruence but we do not ask the determinant to vanish. For a fixed prime $r$ and a
+fixed cofactor $B$ with $r\nmid\sigma(B)$, the points $(A,s(A))\in\mathbb{Z}^2$ coming from integers
+$n=AB$ with $r^2\mid s(n)$ have pairwise determinants divisible by $r^2$. If $A$ is odd and
+squarefree these determinants are never zero, because $A\mapsto\sigma(A)/A$ is injective on odd
+squarefree integers (Lemma~\ref{lem:slopes}). The triangles spanned by the origin and two
+points of neighbouring slopes therefore have area at least $r^2/2$ and disjoint interiors, so
+that a rectangle $[0,U]\times[0,V]$ contains at most $1+2UV/r^2$ such points
+(Lemma~\ref{lem:area}). This is useful only if the rectangle is thin. We arrange this by taking for
+$A$ a product of large prime factors of $n$ with
+\[
+  A> r(\log X)^{8}\qquad\text{and}\qquad s(A)\le r(\log X)^{-6},
+\]
+which is possible for all $n$ outside a set of small density by a two-step choice of $A$
+(Proposition~\ref{prop:choice}). The saving is then a power of $\log X$ for each prime
+$r>(\log X)^{10}$, which is enough; no restriction of the form $k\ge 4$ arises. Primes
+$r\le(\log X)^{10}$ are handled by fixing $m=n/P^+(n)$, as in~\cite[Section~3]{PSR22}, and
+applying the Brun--Titchmarsh inequality to the largest prime factor $P^+(n)$.
+
+Neither Wirsing's theorem nor the results of~\cite{Pol14} are used. Apart from Dirichlet's theorem
+on primes in arithmetic progressions (in Lemma~\ref{lem:small}), the only analytic inputs are
+Mertens' estimates and the Brun--Titchmarsh inequality.
+
+\subsection*{About this paper}
+The proof presented here was found by an AI system, working from the author's questions and
+intuitions about aliquot sequences; the statement of AI usage at the end of the paper says who did
+what. Because the argument comes from an AI system, we have written every estimate with explicit
+constants, and we have formalized the proof in Lean~4. The formalization derives Theorem~\ref{thm:main} from two
+classical results that are taken as explicit hypotheses and are not proved in it: the
+Brun--Titchmarsh inequality (Lemma~\ref{lem:BT}) and the form of Dirichlet's theorem used in
+Lemma~\ref{lem:small}(ii). Every other step is machine-checked: the area argument of
+Section~\ref{sec:area}, the choice of $A$ of Section~\ref{sec:choice}, the count of the
+exceptional set, the treatment of the three ranges of primes, and the passages to the limit. The
+formal proof has the structure of the proof printed here, but it is written with integers and
+rational numbers only, and it replaces Mertens' estimates by more elementary arguments.
+Section~\ref{sec:lean} describes the differences and says precisely what has been machine-checked
+and what has not.
+
+\subsection*{Notation}
+The letters $p,q,r,\ell,P$ denote primes. We write $\omega(m)$ for the number of distinct prime
+factors of $m$ and $P^+(m)$ for the largest prime factor of $m>1$. We write $p\parallel m$ when
+$p\mid m$ and $p^2\nmid m$. The logarithm is the natural one. ``Almost all $n$'' means all $n$
+outside a set of asymptotic density zero. All constants are absolute unless a dependence is
+indicated, and $\pi(y;k,a)$ is the number of primes $p\le y$ with $p\equiv a\pmod k$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{lemma}\label{lem:trivial}
+For every integer $n\ge 1$ we have $\sigma(n)\le n(1+\log n)$, hence $s(n)\le n\log n$. Moreover
+$s(n)\ge 1$ for $n\ge 2$, and $s(p)=1$ for every prime $p$.
+\end{lemma}
+
+\begin{proof}
+$\sigma(n)/n=\sum_{d\mid n}1/d\le\sum_{d\le n}1/d\le 1+\log n$. The rest is clear.
+\end{proof}
+
+\begin{lemma}[Mertens]\label{lem:mertens}
+There is an absolute constant $c_0\ge 1$ such that for all real numbers $2\le y\le z$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item $\displaystyle\sum_{y\le p\le z}\frac1p\ \le\ \log\frac{\log z}{\log y}+\frac{c_0}{\log y}$;
+\item $\displaystyle\sum_{p\le z}\frac{\log p}{p}\ \le\ \log z+c_0$;
+\item $\displaystyle\prod_{y\le p\le z}\Bigl(1+\frac1p\Bigr)\ \le\ \prod_{y\le p\le z}\Bigl(1-\frac1p\Bigr)^{-1}\ \le\ c_0\,\frac{\log z}{\log y}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Mertens' theorems \cite[Theorem~2.7]{MV07}, $\sum_{p\le x}(\log p)/p=\log x+O(1)$ and
+$\sum_{p\le x}1/p=\log\log x+b+O(1/\log x)$ for $x\ge 2$, with an absolute constant $b$. The first
+estimate gives (b). Subtracting the second estimate at $x=y$ from the same estimate at $x=z$ bounds
+the sum over $y<p\le z$; the term $p=y$, which is present when $y$ is prime, adds at most
+$1/y\le 1/\log y$. This gives (a), with some absolute constant $c>0$ in place of $c_0$. Using
+$-\log(1-t)\le t+t^2$ for $0\le t\le\frac12$, the bound (a), and $\sum_p p^{-2}<1$, we get (c)
+with the constant $\exp(1+c/\log 2)$. We let $c_0$ be the larger of the two constants.
+\end{proof}
+
+\begin{lemma}[Brun--Titchmarsh]\label{lem:BT}
+Let $k\ge 1$ and $a$ be coprime integers and let $y>k$ be real. Then
+\[
+  \pi(y;k,a)\ \le\ \frac{2y}{\varphi(k)\log(y/k)}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem~2]{MV73}, for all real $x>0$ and $y>k$,
+\[
+  \pi(x+y;k,a)-\pi(x;k,a)<\frac{2y}{\varphi(k)\log(y/k)} .
+\]
+Apply this with $0<x<2$. (See also \cite[Theorem~3.9]{MV07}.)
+\end{proof}
+
+\begin{lemma}[Small primes]\label{lem:small}
+Let $p$ be a prime and $t\ge 1$ an integer.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item Let $n\ge 2$. If some prime $\ell\equiv -1\pmod{p^t}$ satisfies $\ell\parallel n$, then
+$p^t\mid\sigma(n)$, and for every $0\le j\le t$ we have $p^j\mid s(n)\iff p^j\mid n$. In particular
+$v_p(s(n))=v_p(n)$ whenever $v_p(n)<t$.
+\item The set of integers $n$ for which no prime $\ell\equiv -1\pmod{p^t}$ satisfies
+$\ell\parallel n$ has asymptotic density zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $\ell\parallel n$ we have $\sigma(n)=(\ell+1)\sigma(n/\ell)$, which is divisible by $p^t$.
+If $j\le t$ then $p^j\mid\sigma(n)=s(n)+n$, so $p^j$ divides $s(n)$ if and only if it divides $n$.
+If $e=v_p(n)<t$, taking $j=e$ and $j=e+1$ gives $v_p(s(n))=e$ (recall $s(n)\ge 1$).
+
+(ii) Let $\ell_1<\dots<\ell_J$ be primes congruent to $-1$ modulo $p^t$. Whether $\ell_i\parallel n$
+depends only on $n$ modulo $\ell_i^2$, and exactly $\ell_i-1$ residue classes modulo $\ell_i^2$ have
+this property. By the Chinese remainder theorem, the number of $n\le x$ such that $\ell_i\parallel n$
+for no $i\le J$ is at most
+\[
+  x\prod_{i\le J}\Bigl(1-\frac{\ell_i-1}{\ell_i^2}\Bigr)+\prod_{i\le J}\ell_i^2
+  \ \le\ x\exp\Bigl(-\frac12\sum_{i\le J}\frac1{\ell_i}\Bigr)+\prod_{i\le J}\ell_i^2 .
+\]
+By Dirichlet's theorem the series $\sum 1/\ell$ over the primes $\ell\equiv-1\pmod{p^t}$ diverges
+\cite[Chapter~4]{MV07}. Hence the upper density of the set in (ii) is at most
+$\exp(-\frac12\sum_{i\le J}1/\ell_i)$ for every $J$, that is, it is zero.
+\end{proof}
+
+\section{The area argument}\label{sec:area}
+
+\subsection{The splitting identity and the determinant}
+
+\begin{lemma}\label{lem:split}
+If $\gcd(A,B)=1$ then $s(AB)=A\,s(B)+s(A)\,\sigma(B)$.
+\end{lemma}
+
+\begin{proof}
+$s(AB)=\sigma(A)\sigma(B)-AB=(s(A)+A)\sigma(B)-AB=s(A)\sigma(B)+A(\sigma(B)-B)$.
+\end{proof}
+
+Let $D\ge 1$ and suppose that $A_1,A_2$ are both coprime to $B$ and that $D$ divides both $s(A_1B)$
+and $s(A_2B)$. By Lemma~\ref{lem:split},
+\begin{equation}\label{eq:det}
+  \sigma(B)\bigl(A_1s(A_2)-A_2s(A_1)\bigr)=A_1\,s(A_2B)-A_2\,s(A_1B)\equiv 0\pmod D .
+\end{equation}
+Consequently, if $\gcd(\sigma(B),D)=1$, then $D$ divides the determinant $A_1s(A_2)-A_2s(A_1)$ of the
+two points $(A_1,s(A_1))$ and $(A_2,s(A_2))$.
+
+\subsection{Distinct slopes}
+
+\begin{lemma}\label{lem:slopes}
+Let $A_1\ne A_2$ be odd squarefree positive integers. Then $A_1\sigma(A_2)\ne A_2\sigma(A_1)$;
+equivalently, $A_1s(A_2)-A_2s(A_1)\ne 0$.
+\end{lemma}
+
+\begin{proof}
+The two statements are equivalent because $A_1\sigma(A_2)-A_2\sigma(A_1)=A_1s(A_2)-A_2s(A_1)$.
+Suppose that $A_1\sigma(A_2)=A_2\sigma(A_1)$. Let $g=\gcd(A_1,A_2)$ and $A_i=ga_i$. Since the $A_i$
+are squarefree, $\gcd(g,a_i)=1$ and $\sigma(A_i)=\sigma(g)\sigma(a_i)$, so
+$a_1\sigma(a_2)=a_2\sigma(a_1)$ with $\gcd(a_1,a_2)=1$ and $a_1\ne a_2$. Let $p$ be the largest prime
+dividing $a_1a_2$; by symmetry we may assume $p\mid a_1$. Then $p\nmid a_2$, so $p$ divides
+$\sigma(a_1)=\prod_{q\mid a_1}(q+1)$, and thus $p\mid q+1$ for some prime $q\mid a_1$. Here $q\le p$,
+and $q\ne p$ because $p\nmid p+1$. Hence $q+1\le p$, which forces $q+1=p$. This is impossible:
+$q+1$ is even and $p$ is odd.
+\end{proof}
+
+\subsection{The area lemma}
+For two points $z=(a,b)$ and $z'=(a',b')$ of the plane we write $\det(z,z')=ab'-a'b$.
+
+\begin{lemma}[Area lemma]\label{lem:area}
+Let $U,V>0$ be real numbers and $D\ge 1$ an integer. Let $S$ be a finite set of points
+$(a,b)\in\mathbb{Z}^2$ with $0<a\le U$ and $0<b\le V$, such that for any two distinct points
+$z,z'\in S$ the determinant $\det(z,z')$ is a nonzero multiple of $D$. Then
+\[
+  \#S\ \le\ 1+\frac{2UV}{D}.
+\]
+\end{lemma}
+
+The geometric reason is this. Order the points by slope. The triangles spanned by the origin and
+two consecutive points have disjoint interiors, each has area $\frac12|\det|\ge D/2$, and all of them
+lie in the rectangle $[0,U]\times[0,V]$, which has area $UV$. The proof below turns this picture
+into algebra, in the form that was formalized.
+
+\begin{proof}
+For a point $z=(a,b)$ with $0<a\le U$ and $0<b\le V$ put
+\[
+  G(z)=\begin{cases} U^2b/a & \text{if } bU\le Va,\\[2pt] 2UV-V^2a/b & \text{if } bU> Va.\end{cases}
+\]
+(This is twice the area of the part of the rectangle that lies below the ray from the origin through
+$z$.) We claim:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $0\le G(z)\le 2UV$;
+\item if $z=(a,b)$ and $z'=(a',b')$ are two such points and $\Delta:=\det(z,z')>0$, then
+$\Delta\le G(z')-G(z)$.
+\end{enumerate}
+For (i): if $bU\le Va$ then $0<G(z)=U\cdot(Ub/a)\le UV$; if $bU>Va$ then $0<V^2a/b=V\cdot(Va/b)<UV$,
+so $UV<G(z)<2UV$.
+
+For (ii) there are four cases.
+If $bU\le Va$ and $b'U\le Va'$, then $G(z')-G(z)=U^2\Delta/(aa')\ge\Delta$ because $aa'\le U^2$.
+If $bU>Va$ and $b'U>Va'$, then $G(z')-G(z)=V^2\Delta/(bb')\ge\Delta$ because $bb'\le V^2$.
+If $bU\le Va$ and $b'U>Va'$, then a direct expansion gives
+\[
+  ab'\bigl(G(z')-G(z)-\Delta\bigr)=\Delta\,(UV-ab')+(Ub'-Va')(Va-Ub)\ \ge\ 0,
+\]
+since $ab'\le UV$, $Ub'>Va'$ and $Va\ge Ub$. Finally the case $bU>Va$, $b'U\le Va'$ cannot occur,
+since it gives
+$b/a>V/U\ge b'/a'$, contradicting $\Delta>0$.
+
+Now let $N=\#S$. If $N\le 1$ there is nothing to prove, so let $N\ge 2$. No two points of $S$ have
+the same slope $b/a$, since their determinant is not zero. Let $z_1,\dots,z_N$ be the points of $S$ in order of increasing slope. For $1\le i<N$ the
+determinant $\det(z_i,z_{i+1})$ is positive and divisible by $D$, hence at least $D$. By (ii) and
+(i),
+\[
+  (N-1)D\ \le\ \sum_{i=1}^{N-1}\det(z_i,z_{i+1})\ \le\ \sum_{i=1}^{N-1}\bigl(G(z_{i+1})-G(z_i)\bigr)
+  =G(z_N)-G(z_1)\ \le\ 2UV. \qedhere
+\]
+\end{proof}
+
+\subsection{The counting proposition}
+
+\begin{proposition}\label{prop:count}
+Let $r$ be a prime, let $B\ge 1$ be an integer with $r\nmid\sigma(B)$, and let $U,V>0$ be real. The
+number of integers $A$ such that
+\[
+  A>1,\quad A \text{ odd and squarefree},\quad \gcd(A,B)=1,\quad A\le U,\quad s(A)\le V,\quad
+  r^2\mid s(AB)
+\]
+is at most $1+2UV/r^2$.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be the set of points $(A,s(A))$ for the integers $A$ in question; $A\mapsto(A,s(A))$ is
+injective, and $0<A\le U$, $0<s(A)\le V$. For two distinct such integers $A_1,A_2$, the determinant
+$A_1s(A_2)-A_2s(A_1)$ is divisible by $r^2$ by~\eqref{eq:det} with $D=r^2$, and it is not zero by
+Lemma~\ref{lem:slopes}. Apply Lemma~\ref{lem:area} with $D=r^2$.
+\end{proof}
+
+\begin{remark}
+With $U$ and $V$ of the same order of magnitude, Proposition~\ref{prop:count} is useless for our
+purpose. Its strength comes from the fact that $s(A)/A$ is very small when $A$ is a product of a
+bounded number of large primes, so that one may take $V$ much smaller than $U$.
+\end{remark}
+
+\section{The exceptional set}\label{sec:exc}
+
+Throughout Sections~\ref{sec:exc}--\ref{sec:tail} we fix a real number $\eta$ with
+$0<\eta\le\frac1{20}$, we let $X\ge 3$ be a real number, and we put
+\[
+  L=\log X,\qquad Z=X^{\eta^2}.
+\]
+We assume that $X$ is so large, in terms of $\eta$, that
+\begin{equation}\label{eq:large}
+  L\ \ge\ \max\Bigl\{3,\frac2\eta\Bigr\},\qquad Z\ \ge\ \max\Bigl\{L^{40},\frac4{\eta^2}\Bigr\},
+  \qquad X^{\eta}\ \ge\ 2L^{9}.
+\end{equation}
+In particular $Z>2$, $\log(2X)\le 2L$ and $1+\log(2X)\le 3L$.
+
+For an integer $n$ let $u(n)=\prod_{p<Z}p^{v_p(n)}$ be its $Z$-smooth part and let
+$T(n)=\prod_{p\ge Z,\ p\mid n}p$. Consider the following conditions on an integer $n\in(X,2X]$.
+\begin{enumerate}[label=\textup{(G\arabic*)},leftmargin=3.2em]
+\item Every prime $p\ge Z$ dividing $n$ divides it exactly once. \label{G1}
+\item $T(n)\ge X^{1-\eta}$. \label{G2}
+\item $n$ has no prime factor in the interval $[X^{1/2-2\eta},X^{1/2+2\eta}]$. \label{G3}
+\item There do not exist a prime $q\ge Z$ dividing $n$ and a divisor $R$ of $n/q$, all of whose
+prime factors are $\ge Z$, such that $L^{-16}\le R/q\le L^{16}$. \label{G4}
+\end{enumerate}
+Under \ref{G1} we have $n=u(n)T(n)$, and $T(n)$ is an odd squarefree divisor of $n$ coprime to
+$n/T(n)$. We write $\NN=\NN_\eta(X)$ for the set of $n\in(X,2X]$ satisfying \ref{G1}--\ref{G4}.
+
+\begin{lemma}\label{lem:exc}
+Assume~\eqref{eq:large}. The number of $n\in(X,2X]$ not in $\NN$ is at most
+\[
+  22\,\eta X+E_\eta(X)\,X,\qquad
+  E_\eta(X)=\frac4Z+\frac{2(c_0+c_1)}{\eta L}+\frac{5c_0}{L}+\frac{4c_0(32\log L+c_0)}{\eta^4L},
+\]
+where $c_0$ is the constant of Lemma~\ref{lem:mertens} and $c_1=\sum_p\frac{\log p}{p(p-1)}$. In
+particular, for fixed $\eta$ we have $E_\eta(X)\to 0$ as $X\to\infty$.
+\end{lemma}
+
+\begin{proof}
+\emph{Failure of \ref{G1}.} The number of $n\le 2X$ divisible by $p^2$ for some $p\ge Z$ is at most
+$\sum_{m\ge Z}2X/m^2\le 4X/Z$.
+
+\emph{\ref{G1} holds and \ref{G2} fails.} We have
+\[
+  \sum_{n\le 2X}\log u(n)=\sum_{p<Z}\log p\sum_{j\ge 1}\Bigl\lfloor\frac{2X}{p^j}\Bigr\rfloor
+  \le 2X\sum_{p<Z}\frac{\log p}{p-1}\le 2X\,(\log Z+c_0+c_1)
+\]
+by Lemma~\ref{lem:mertens}(b). Hence the number of $n\le 2X$ with $u(n)>X^{\eta}$, that is, with
+$\log u(n)>\eta L$, is at most
+\[
+  \frac{2X(\eta^2L+c_0+c_1)}{\eta L}=2\eta X+\frac{2(c_0+c_1)X}{\eta L}.
+\]
+If $n\in(X,2X]$ satisfies \ref{G1} and $u(n)\le X^\eta$, then $T(n)=n/u(n)>X^{1-\eta}$.
+
+\emph{Failure of \ref{G3}.} The number of $n\le 2X$ with a prime factor in
+$[X^{1/2-2\eta},X^{1/2+2\eta}]$ is at most $2X$ times the sum of $1/p$ over these primes. By
+Lemma~\ref{lem:mertens}(a) this sum is at most
+\[
+  \log\frac{1+4\eta}{1-4\eta}+\frac{c_0}{(\frac12-2\eta)L}\ \le\ 10\,\eta+\frac{5c_0}{2L},
+\]
+where we used $\log\frac{1+t}{1-t}\le\frac{2t}{1-t^2}\le\frac{25}{12}\,t$ for $0\le t\le\frac15$ and
+$\frac12-2\eta\ge\frac25$.
+
+\emph{\ref{G1} holds and \ref{G4} fails.} Let $(q,R)$ be as in \ref{G4}. By \ref{G1}, $R$ is
+squarefree and coprime to $q$, so $qR\mid n$ and $R\le 2X$. Hence the number of such $n$ is at most
+\[
+  \sum_{R}\ \sum_{q}\ \frac{2X}{qR},
+\]
+where $R$ runs over the squarefree integers $R\le 2X$ all of whose prime factors are $\ge Z$, and
+$q$ runs over the primes with $q\ge Z$ and $RL^{-16}\le q\le RL^{16}$. Fix $R$ and put
+$y=\max\{Z,RL^{-16}\}$, $z=RL^{16}$. If $y\le z$, then $\log z-\log y\le 32\log L$ and
+$\log y\ge\log Z=\eta^2L$, so by Lemma~\ref{lem:mertens}(a)
+\[
+  \sum_q\frac1q\ \le\ \log\Bigl(1+\frac{\log z-\log y}{\log y}\Bigr)+\frac{c_0}{\log y}
+  \ \le\ \frac{32\log L+c_0}{\eta^2L}.
+\]
+By Lemma~\ref{lem:mertens}(c),
+$\sum_R 1/R\le\prod_{Z\le p\le 2X}(1+1/p)\le c_0\log(2X)/\log Z\le 2c_0/\eta^2$. The number of $n$
+in this case is therefore at most $4c_0(32\log L+c_0)X/(\eta^4L)$.
+
+Adding the four bounds proves the lemma.
+\end{proof}
+
+\section{The choice of \texorpdfstring{$A$}{A}}\label{sec:choice}
+
+\begin{lemma}[Two-step selection]\label{lem:select}
+Let $m\ge 1$, let $q_1,\dots,q_m$ be real numbers greater than $1$, and let $1\le a\le b$ be real
+numbers. Assume that
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item $\prod_{i\ne j}q_i>a$ for every $1\le j\le m$;
+\item for all $1\le j<t\le m$, the number $\rho=q_{j+1}q_{j+2}\cdots q_t/q_j$ does not satisfy
+$a/b<\rho<b/a$.
+\end{enumerate}
+Then there are a set $I\subseteq\{1,\dots,m\}$ and an element $l\in I$ with $i\le l$ for all
+$i\in I$, such that
+\[
+  \prod_{i\in I}q_i>b\qquad\text{and}\qquad\prod_{i\in I\setminus\{l\}}q_i\le a .
+\]
+\end{lemma}
+
+\begin{proof}
+By (a) the product of all the $q_i$ exceeds $a$. Let $j\ge 1$ be least such that
+$A_0:=q_1\cdots q_j>a$. Then $A_0/q_j=q_1\cdots q_{j-1}\le a$; for $j=1$ this is the empty product
+$1\le a$. If $A_0>b$ we take $I=\{1,\dots,j\}$ and $l=j$.
+
+Suppose that $a<A_0\le b$. By (a), $q_1\cdots q_{j-1}\cdot q_{j+1}\cdots q_m>a$, while
+$q_1\cdots q_{j-1}\le a$. Let $t>j$ be least such that
+$A_1:=q_1\cdots q_{j-1}\cdot q_{j+1}\cdots q_t>a$. Then $A_1/q_t\le a$. If we had $A_1\le b$, then
+both $A_0$ and $A_1$ would lie in $(a,b]$, and $\rho=A_1/A_0=q_{j+1}\cdots q_t/q_j$ would satisfy
+$a/b<\rho<b/a$, contrary to (b). Hence $A_1>b$, and we take
+$I=\{1,\dots,j-1\}\cup\{j+1,\dots,t\}$ and $l=t$.
+\end{proof}
+
+\begin{lemma}[Thinness]\label{lem:thin}
+Let $Q\ge 1$ and let $A$ be a squarefree positive integer all of whose prime factors are $\ge Q$.
+Then
+\[
+  (Q+1)\,s(A)\ \le\ \omega(A)\,\sigma(A).
+\]
+If moreover $2\omega(A)\le Q$, then $s(A)\le 2\omega(A)A/Q$.
+\end{lemma}
+
+\begin{proof}
+Every proper divisor of $A$ divides $A/p$ for some prime $p\mid A$, and $\sigma(A/p)=\sigma(A)/(p+1)$
+since $A$ is squarefree. Hence
+$s(A)\le\sum_{p\mid A}\sigma(A/p)\le\omega(A)\sigma(A)/(Q+1)$. For the second statement write
+$k=\omega(A)$ and $\sigma(A)=A+s(A)$: we get $(Q+1-k)s(A)\le kA$, and $Q+1-k\ge Q/2$.
+\end{proof}
+
+\begin{proposition}\label{prop:choice}
+Assume~\eqref{eq:large}. Let $n\in\NN$ and let $r$ be a prime with
+\[
+  L^{10}<r\le(2X\log 2X)^{1/2}.
+\]
+Then there is a factorization $n=AB$ such that
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $A>1$ is odd and squarefree, and $\gcd(A,B)=1$;
+\item $A>rL^{8}$;
+\item $s(A)\le r/L^{6}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $q_1>q_2>\dots>q_m$ be the primes $\ge Z$ dividing $n$. By \ref{G1} each divides $n$ exactly
+once, and $q_1\cdots q_m=T(n)\ge X^{1-\eta}$ by \ref{G2}; in particular $m\ge 1$. Since
+$Z^m\le n\le 2X$ we have $m\le\log(2X)/\log Z\le 2/\eta^2$. Any product $A$ of some of the $q_i$ is
+odd (because $Z>2$), squarefree, and coprime to $n/A$. Note also that, by~\eqref{eq:large},
+\begin{equation}\label{eq:rsize}
+  rL^{8}\ \le\ (4XL)^{1/2}L^{8}\ \le\ X^{1/2}\cdot 2L^{9}\ \le\ X^{1/2+\eta}
+  \qquad\text{and}\qquad \frac r{L^8}<X^{1/2}.
+\end{equation}
+
+\emph{Case 1: $q_1>X^{1/2+2\eta}$.} Take $A=q_1$. Then $A>X^{1/2+2\eta}>rL^8$ by~\eqref{eq:rsize}, and
+$s(A)=1\le r/L^6$ because $r>L^{10}$.
+
+\emph{Case 2: $q_1\le X^{1/2+2\eta}$.} By \ref{G3} we then have $q_i<X^{1/2-2\eta}$ for all $i$. We
+apply Lemma~\ref{lem:select} with $a=r/L^{8}$ and $b=rL^{8}$. Here $a\ge 1$ because $r>L^{10}$.
+Hypothesis (a) holds because, for every $j$,
+\[
+  \prod_{i\ne j}q_i=\frac{T(n)}{q_j}>\frac{X^{1-\eta}}{X^{1/2-2\eta}}=X^{1/2+\eta}>a
+\]
+by~\eqref{eq:rsize}. For hypothesis (b), let $j<t$ and put $q=q_j$ and $R=q_{j+1}\cdots q_t$. Then
+$q\ge Z$ is a prime dividing $n$, and $R$ is a divisor of $n/q$ all of whose prime factors are
+$\ge Z$. By \ref{G4}, $R/q$ does not lie in $[L^{-16},L^{16}]=[a/b,b/a]$. Lemma~\ref{lem:select}
+gives a set $I$ with largest element $l$; let $A=\prod_{i\in I}q_i$. Then $A>b=rL^{8}$, the least
+prime factor of $A$ is $q_l$, and $A/q_l\le a=r/L^{8}$. Let $k=\omega(A)\le m\le 2/\eta^2$.
+By~\eqref{eq:large}, $2k\le 4/\eta^2\le Z\le q_l$, so Lemma~\ref{lem:thin} with $Q=q_l$ gives
+\[
+  s(A)\ \le\ \frac{2kA}{q_l}\ \le\ \frac{4}{\eta^2}\cdot\frac{r}{L^{8}}\ \le\ \frac{r}{L^{6}},
+\]
+because $L\ge 2/\eta$.
+\end{proof}
+
+\section{Large square divisors of \texorpdfstring{$s(n)$}{s(n)}}\label{sec:tail}
+
+We keep the notation and the assumption~\eqref{eq:large} of Section~\ref{sec:exc}. If $n\in(X,2X]$
+and $r$ is a prime with $r^2\mid s(n)$, then $r^2\le s(n)\le n\log n$ by Lemma~\ref{lem:trivial}, so
+\begin{equation}\label{eq:rmax}
+  r\ \le\ (2X\log 2X)^{1/2}.
+\end{equation}
+
+\subsection{Primes \texorpdfstring{$r>L^{10}$}{r > L\textasciicircum 10}}
+
+\begin{proposition}\label{prop:large}
+Assume~\eqref{eq:large}. The number of $n\in\NN$ such that $r^2\mid s(n)$ for some prime
+$r>L^{10}$ is at most $34X/L^{4}$.
+\end{proposition}
+
+\begin{proof}
+Let $n\in\NN$ and let $r>L^{10}$ be a prime with $r^2\mid s(n)$. We distinguish three cases.
+
+\emph{(i) $r^2\mid n$.} The number of $n\le 2X$ divisible by the square of a prime $r>L^{10}$ is at
+most $\sum_{m>L^{10}}2X/m^2\le 4X/L^{10}$.
+
+\emph{(ii) $r\parallel n$.} Write $n=rm$ with $r\nmid m$; then $m<2X/L^{10}$. Since
+$\sigma(n)=(r+1)\sigma(m)$ and $r\mid s(n)=\sigma(n)-n$, we get $r\mid\sigma(m)$. For a given $m$,
+the number of primes $r>L^{10}$ dividing $\sigma(m)$ is at most
+$2\log(2X)/(10\log L)\le L$, because $\sigma(m)\le 2X(1+\log 2X)\le(2X)^2$ by
+Lemma~\ref{lem:trivial}. Hence the number of pairs $(m,r)$, and therefore the number of $n$, is
+at most $2X/L^{9}$.
+
+\emph{(iii) $r\nmid n$.} By~\eqref{eq:rmax} and Proposition~\ref{prop:choice} we can write $n=AB$ with
+$A>1$ odd and squarefree, $\gcd(A,B)=1$, $A>rL^{8}$ and $s(A)\le r/L^{6}$. Then
+\[
+  B=\frac nA<\frac{2X}{rL^{8}}\qquad\text{and}\qquad A\le\frac{2X}{B}.
+\]
+Since $r\mid s(n)$ and $r\nmid n$, we have $r\nmid\sigma(n)=\sigma(A)\sigma(B)$, so $r\nmid\sigma(B)$.
+For fixed $r$ and $B$, the integer $n$ is determined by $A$, and Proposition~\ref{prop:count} with
+$U=2X/B$ and $V=r/L^{6}$ shows that the number of possible $A$ is at most
+\[
+  1+\frac{2UV}{r^2}=1+\frac{4X}{BrL^{6}}.
+\]
+Summing over the integers $B<2X/(rL^{8})$ we find that, for a fixed prime $r$, the number of
+$n\in\NN$ in case~(iii) is at most
+\[
+  \frac{2X}{rL^{8}}+\frac{4X}{rL^{6}}\sum_{B\le 2X}\frac1B
+  \ \le\ \frac{2X}{rL^{8}}+\frac{4X\,(1+\log 2X)}{rL^{6}}\ \le\ \frac{14X}{rL^{5}} .
+\]
+Finally we sum over $r$. By~\eqref{eq:rmax} and~\eqref{eq:large},
+$\sum_{r\le(2X\log 2X)^{1/2}}1/r\le 1+\frac12\log(2X\log 2X)\le 2L$, where the sum is extended to
+all integers $r$. So case~(iii) contributes at most $28X/L^{4}$.
+
+Altogether we obtain at most $4X/L^{10}+2X/L^{9}+28X/L^{4}\le 34X/L^{4}$ integers $n$.
+\end{proof}
+
+\subsection{Primes \texorpdfstring{$K<r\le L^{10}$}{K < r <= L\textasciicircum 10}}
+
+\begin{proposition}\label{prop:medium}
+Assume~\eqref{eq:large} and let $K\ge 2$ be an integer. The number of $n\in\NN$ such that
+$r^2\mid s(n)$ for some prime $r$ with $K<r\le L^{10}$ is at most
+\[
+  \frac{144\,X}{\eta^2K}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $n\in\NN$ and let $r$ be a prime with $K<r\le L^{10}$ and $r^2\mid s(n)$. Let $P=P^+(n)$. By
+\ref{G2} and \ref{G1} we have $P\ge Z$ and $P\parallel n$. Write $n=mP$, so that $P\nmid m$ and
+$m\le 2X/Z$. Here $m\ge 2$, since $s(P)=1$. By Lemma~\ref{lem:split} (with $A=P$, $B=m$),
+\begin{equation}\label{eq:mP}
+  s(n)=s(m)\,P+\sigma(m).
+\end{equation}
+Let $g=\gcd(s(m),r^2)\in\{1,r,r^2\}$, and write $s(m)=gu$ and $r^2=gM$, so that $\gcd(u,M)=1$. Two
+observations follow from $r^2\mid s(m)P+\sigma(m)$. First, $g\mid\sigma(m)$, hence
+$g\mid\sigma(m)-s(m)=m$. Second, if $P'$ is another prime with $r^2\mid s(m)P'+\sigma(m)$, then
+$gM\mid gu(P-P')$, so $M\mid P-P'$ because $\gcd(u,M)=1$. Thus, for given $r$ and $m$, all
+admissible primes $P$ lie in a single residue class $a$ modulo $M$; and $\gcd(a,M)=1$, because
+$P\ge Z>L^{10}\ge r$.
+
+Since $n$ is determined by $m$ and $P$, and $P\le 2X/m$, the number of $n$ belonging to a given pair
+$(r,m)$ is at most $\pi(y;M,a)$ with $y=2X/m$. Now $y\ge Z\ge L^{40}\ge M^2$
+by~\eqref{eq:large}, so $\log(y/M)\ge\frac12\log y\ge\frac12\eta^2L$, and $\varphi(M)\ge M/2$.
+Lemma~\ref{lem:BT} gives
+\[
+  \pi(y;M,a)\ \le\ \frac{2y}{\varphi(M)\log(y/M)}\ \le\ \frac{8y}{M\eta^2L}
+  =\frac{16X}{\eta^2L}\cdot\frac{g}{m\,r^2}.
+\]
+(When $M=1$ this is the case $k=1$ of Lemma~\ref{lem:BT}.) We sum over $m$. Write
+$g(m)=\gcd(s(m),r^2)$; we have seen that $g(m)\mid m$ for every $m$ that occurs. For each
+$d\in\{1,r,r^2\}$, the integers $m\le 2X$ with $g(m)=d$ and $d\mid m$ are of the form $m=dm'$ with
+$m'\le 2X/d$, and for them $g(m)/m=1/m'$. Hence
+\[
+  \sum_{\substack{m\le 2X\\ g(m)\mid m}}\frac{g(m)}{m}\ \le\ \sum_{d\in\{1,r,r^2\}}\ \sum_{m'\le 2X/d}\frac1{m'}
+  \ \le\ 3\,(1+\log 2X)\ \le\ 9L .
+\]
+Hence, for a fixed prime $r$, the number of $n$ is at most $144X/(\eta^2r^2)$. Summing over $r>K$
+and using $\sum_{r>K}r^{-2}\le 1/K$ gives the result.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{proposition}\label{prop:dyadic}
+Let $0<\eta\le\frac1{20}$ and let $K\ge 2$ be an integer. There is $X_0=X_0(\eta)$ such that for
+all $X\ge X_0$,
+\[
+  \#\bigl\{\,n\in(X,2X]:\ r^2\mid s(n)\ \text{for some prime } r>K\,\bigr\}
+  \ \le\ \Bigl(24\,\eta+\frac{144}{\eta^2K}\Bigr)X .
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $X_0$ so large that~\eqref{eq:large} holds for $X\ge X_0$ and, in the notation of
+Lemma~\ref{lem:exc}, $E_\eta(X)+34/L^{4}\le 2\eta$. By Lemma~\ref{lem:exc} at most
+$22\eta X+E_\eta(X)X$ integers $n\in(X,2X]$ lie outside $\NN$. For $n\in\NN$ and a prime $r>K$ with
+$r^2\mid s(n)$, either $r>L^{10}$ or $K<r\le L^{10}$, and Propositions~\ref{prop:large}
+and~\ref{prop:medium} bound the number of such $n$ by $34X/L^{4}+144X/(\eta^2K)$. (If $K\ge L^{10}$
+the second case does not occur.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Let $\beta=24\eta+144/(\eta^2K)$ and let $N(X)$ be the number of $2\le n\le X$ such that
+$r^2\mid s(n)$ for some prime $r>K$. By Proposition~\ref{prop:dyadic}, $N(2Y)-N(Y)\le\beta Y$ for all $Y\ge X_0$. Given
+$X\ge X_0$, let $j\ge 0$ be the largest integer with $X/2^j\ge X_0$. Then
+\[
+  N(X)=N\bigl(X/2^j\bigr)+\sum_{i=1}^{j}\Bigl(N\bigl(X/2^{i-1}\bigr)-N\bigl(X/2^{i}\bigr)\Bigr)
+  \ \le\ 2X_0+\beta X\sum_{i\ge 1}2^{-i}=2X_0+\beta X .
+\]
+Hence $\limsup_{X\to\infty}N(X)/X\le 24\eta+144/(\eta^2K)$ for every $\eta\in(0,\frac1{20}]$. If
+$K\ge 8000$ we take $\eta=K^{-1/3}$ and obtain the bound $168K^{-1/3}$. If $K<8000$ the bound
+$168K^{-1/3}>1$ is trivial.
+\end{proof}
+
+\section{Proofs of Theorem \texorpdfstring{\ref{thm:main}}{1.1} and Corollary \texorpdfstring{\ref{cor:psr}}{1.2}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\varepsilon>0$. Choose an integer $K\ge 2$ with $168K^{-1/3}<\varepsilon/3$ and
+$1/K<\varepsilon/3$, and then an integer $t\ge 1$ with $K2^{-t}<\varepsilon/3$. Consider the
+following sets of integers $n\ge 2$.
+\begin{itemize}[leftmargin=2.2em]
+\item $E_1$: for some prime $p\le K$, no prime $\ell\equiv-1\pmod{p^t}$ satisfies $\ell\parallel n$.
+By Lemma~\ref{lem:small}(ii), $E_1$ has density zero.
+\item $E_2$: $p^t\mid n$ for some prime $p\le K$. Its upper density is at most
+$\sum_{p\le K}p^{-t}\le K2^{-t}<\varepsilon/3$.
+\item $E_3$: $r^2\mid n$ for some prime $r>K$. Its upper density is at most
+$\sum_{r>K}r^{-2}\le 1/K<\varepsilon/3$.
+\item $E_4$: $r^2\mid s(n)$ for some prime $r>K$. By Theorem~\ref{thm:tail} its upper density is at
+most $168K^{-1/3}<\varepsilon/3$.
+\end{itemize}
+Let $n\ge 2$ be outside $E_1\cup E_2\cup E_3\cup E_4$. For each prime $p\le K$ we have $v_p(n)<t$,
+so $v_p(s(n))=v_p(n)$ by Lemma~\ref{lem:small}(i). For each prime $r>K$ we have $v_r(n)\le 1$ and
+$v_r(s(n))\le 1$. Hence $\PP(s(n))=\PP(n)$. The set of $n$ with $\PP(s(n))\ne\PP(n)$ therefore has
+upper density less than $\varepsilon$, for every $\varepsilon>0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:psr}]
+Let $k\ge 2$. A positive integer $m$ is $k$-free if and only if every exponent occurring in $\PP(m)$
+is smaller than $k$. So if $n\ge 2$ and $\PP(s(n))=\PP(n)$, then $n$ is $k$-free if and only if
+$s(n)$ is $k$-free, and the first statement follows from Theorem~\ref{thm:main}. The second follows
+because the $k$-free integers have density $1/\zeta(k)$.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[The rate]
+We have not tried to optimize Theorem~\ref{thm:tail}. Using $\sum_{r>K}r^{-2}\ll 1/(K\log K)$ in the
+proof of Proposition~\ref{prop:medium} improves the bound to $O((K\log K)^{-1/3})$. One expects the
+true order of magnitude to be that of $\sum_{r>K}r^{-2}$, that is, $1/(K\log K)$. In our argument
+the loss comes from the conditions \ref{G2} and \ref{G3}, which exclude a proportion of order $\eta$
+of all integers.
+\end{remark}
+
+\begin{remark}[The conjecture of Erd\H{o}s, Granville, Pomerance and Spiro]
+Theorem~\ref{thm:tail} is an instance of the phenomenon predicted in~\cite{EGPS90}. Let $f(m)$ be any
+function tending to infinity with $m$, and let $\mathcal{A}_f$ be the set of integers $m$ divisible
+by $r^2$ for some prime $r>f(m)$; this set has density zero. Then $s^{-1}(\mathcal{A}_f)$ has density
+zero. Indeed, for every $K$ there is $M\ge 1$ such that $f(m)>K$ for $m>M$; the integers $n$ with
+$s(n)\le M$ are primes or satisfy $n\le M^2$ (a composite $n$ has $s(n)\ge\sqrt n$), so they form a
+set of density zero; and for the remaining $n\in s^{-1}(\mathcal{A}_f)$ some prime $r>K$ has
+$r^2\mid s(n)$, so Theorem~\ref{thm:tail} applies.
+\end{remark}
+
+\begin{remark}[General moduli]
+Lemma~\ref{lem:area} involves an arbitrary modulus $D$, and Proposition~\ref{prop:count} holds, with
+the same proof, when $r^2$ is replaced by any integer $D\ge 1$ coprime to $\sigma(B)$. We have used
+only $D=r^2$.
+\end{remark}
+
+\begin{remark}[The size of $X$]\label{rem:size}
+The argument is asymptotic in a strong sense. With $\eta=\frac1{20}$, the condition
+$Z\ge L^{40}$ of~\eqref{eq:large} implies $Z>L^{16}$, and already this weaker inequality fails for
+all $3\le X<10^{31000}$. No numerical experiment can test Theorem~\ref{thm:tail} at the scale at which the
+proof operates. What can be tested are the individual statements. We checked
+Proposition~\ref{prop:count}, Lemma~\ref{lem:slopes} and a scaled-down version of
+Proposition~\ref{prop:choice} on large families of small cases and found no counterexample. As an
+illustration that is not used anywhere in the proof: among the integers $2\le n\le 10^7$, the number of
+those for which $r^2\mid s(n)$ for some prime $r>K$ equals $0.93$, $0.93$, $0.91$ and $0.81$ times
+$10^7\sum_{r>K}r^{-2}$ for $K=10$, $30$, $100$ and $300$, respectively.
+\end{remark}
+
+\section{Formal verification}\label{sec:lean}
+
+\begin{sloppypar}
+The proof has been formalized in Lean~4~\cite{dMU21} with Mathlib~\cite{mathlib20}, relative to two
+classical theorems. The source files accompany this paper. All the formal theorems are in the
+namespace \lean{PowerfreeAliquot}. There, $s(n)$ is defined as the sum of the elements of
+\lean{n.properDivisors}, and $\sigma$ is Mathlib's \lean{ArithmeticFunction.sigma 1}.
+\end{sloppypar}
+
+\subsection*{What is proved}
+The final theorems of the development are the following three implications.
+\begin{center}\small
+\begin{tabular}{@{}l@{\ \ }l@{}}
+\lean{mainTheorem\_of\_hypotheses}: &
+  \lean{BrunTitchmarsh C} $\to$ \lean{DirichletDivergence} $\to$ \lean{MainTheorem} \\[2pt]
+\lean{conjecture\_of\_hypotheses}: &
+  \lean{BrunTitchmarsh C} $\to$ \lean{DirichletDivergence} $\to$ \\
+ & \quad $\forall k\ge 2$, \lean{PollackSinghaRoyConjecture k} \\[2pt]
+\lean{tailEstimate\_of\_brunTitchmarsh}: &
+  \lean{BrunTitchmarsh C} $\to$ \lean{TailEstimate}
+\end{tabular}
+\end{center}
+\begin{sloppypar}
+Here \lean{MainTheorem}, \lean{PollackSinghaRoyConjecture k} and \lean{TailEstimate} are the formal
+statements of Theorem~\ref{thm:main}, of the first assertion of Corollary~\ref{cor:psr}, and of
+Theorem~\ref{thm:tail} with an unspecified constant in place of $168$. A set $E$ of positive integers
+has density zero, in these statements, if for every integer $M\ge 1$ there is $N_0$ such that
+$M\cdot\#(E\cap[1,N])\le N$ for all $N\ge N_0$. The formal sets are subsets of $[1,N]$; in
+particular the formal set of Theorem~\ref{thm:tail} contains $n=1$, because $s(1)=0$, and this
+changes no statement. The two hypotheses are propositions, not axioms:
+\end{sloppypar}
+\begin{itemize}[leftmargin=2.2em]
+\item \lean{BrunTitchmarsh C}: for all integers $M\ge 1$, $a$ and $y$ with $\gcd(a,M)=1$ and
+$M^4\le y$, we have $\pi(y;M,a)\,\varphi(M)\,\lfloor\log_2 y\rfloor\le C\,y$. By Lemma~\ref{lem:BT}
+this holds with $C=4$.
+\item \lean{DirichletDivergence}: for every integer $q\ge 1$ and every $B$ there is a finite set of
+primes $\ell\equiv-1\pmod q$ with $\sum 1/\ell\ge B$. This is the form of Dirichlet's theorem used in
+the proof of Lemma~\ref{lem:small}(ii).
+\end{itemize}
+Everything else is derived from the axioms of Lean and Mathlib. Table~\ref{tab:lean} lists the
+correspondence with the statements of the paper. Four files do not appear in it: \lean{Statements},
+which contains the formal statements; \lean{Selection}, an earlier form of Lemma~\ref{lem:select}
+for lists, which the final theorems do not use; \lean{Imports}, which lists the Mathlib modules
+used; and \lean{Audit}, which contains the checks described below.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement in the paper & Formal theorem & File \\
+\midrule
+Lemma~\ref{lem:trivial} (with $\log_2$) & \lean{s\_le\_mul\_log} & \lean{Sums} \\
+Lemma~\ref{lem:mertens} & not used; see \lean{chebyshevDyadic} & \lean{Chebyshev} \\
+Lemma~\ref{lem:BT} & hypothesis \lean{BrunTitchmarsh} & \lean{MediumPrimes} \\
+Lemma~\ref{lem:small}(i) & \lean{pow\_dvd\_s\_iff}, \lean{factorization\_s\_eq} & \lean{Reductions}, \lean{Main} \\
+Lemma~\ref{lem:small}(ii) & \lean{card\_no\_exact\_prime\_le}, with the & \lean{SmallPrimes} \\
+ & hypothesis \lean{DirichletDivergence} & \\
+Lemma~\ref{lem:split}, congruence~\eqref{eq:det} & \lean{s\_mul\_of\_coprime}, \lean{det\_dvd\_of\_dvd} & \lean{Basic} \\
+Lemma~\ref{lem:slopes} & \lean{eq\_of\_mul\_s\_eq} & \lean{Slopes} \\
+Lemma~\ref{lem:area} & \lean{det\_le\_G\_sub}, \lean{card\_le\_of\_det} & \lean{Area} \\
+Proposition~\ref{prop:count} & \lean{card\_mul\_sq\_le} & \lean{Counting} \\
+Lemma~\ref{lem:exc} & \lean{card\_not\_g2\_le}, \lean{card\_not\_g3\_le}, & \lean{Exceptional} \\
+ & \lean{card\_not\_g4\_le} & \\
+Lemma~\ref{lem:select} & \lean{exists\_selection\_finset} & \lean{SelectionFinset} \\
+Lemma~\ref{lem:thin} & \lean{s\_mul\_le\_two\_mul} & \lean{Reductions} \\
+Proposition~\ref{prop:choice} & \lean{exists\_factorization} & \lean{Choice} \\
+Proposition~\ref{prop:large} & \lean{card\_large\_primes\_le}, & \lean{LargePrimes}, \\
+ & \lean{card\_good\_large\_primes\_le} & \lean{PropLarge} \\
+Proposition~\ref{prop:medium} & \lean{card\_medium\_primes\_le} & \lean{MediumPrimes} \\
+Proposition~\ref{prop:dyadic} & \lean{card\_tailSet\_le}, \lean{tail\_bound} & \lean{Tail}, \lean{Parameters} \\
+Theorem~\ref{thm:tail} & \lean{tailEstimate\_of\_brunTitchmarsh} & \lean{Parameters} \\
+Theorem~\ref{thm:main} & \lean{mainTheorem\_of\_hypotheses} & \lean{Main} \\
+Corollary~\ref{cor:psr} (first assertion) & \lean{conjecture\_of\_mainTheorem}, & \lean{Corollary}, \\
+ & \lean{conjecture\_of\_hypotheses} & \lean{Main} \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the paper and the formal development.}\label{tab:lean}
+\end{table}
+
+\subsection*{How the formal proof differs from the printed one}
+The formal proof uses the same ingredients as the proof printed above: the area lemma, the two-step
+selection, the conditions \ref{G1}--\ref{G4}, and the three ranges of primes. It is not a
+transcription of it. It works with integers and rational numbers only, and several counting steps
+are carried out differently.
+\begin{itemize}[leftmargin=2.2em]
+\item The integers $n\le N$ are counted directly, without dyadic blocks, and $\log_2N$ means
+$\lfloor\log_2N\rfloor$. The parameters are integers: for $\eta=1/m$ with an integer $m\ge 8$, the
+role of $Z=X^{\eta^2}$ is played by $2^{\zeta}$ with $\zeta=\lfloor\log_2N/m^2\rfloor$, and the
+roles of $L^8$, $L^6$ and $L^{16}$ by $mb$, $2mb^2$ and $8m^4b^3$ with $b=\lfloor\log_2N\rfloor+1$.
+The formal window for the product $A$ is $(r/(8m^3b^2),\,r\,mb]$. It is not symmetric about $r$,
+and $8m^4b^3$ is the ratio of its endpoints.
+\item Lemma~\ref{lem:mertens} is not used. For \ref{G2}, the number of $n\le N$ whose $Z$-smooth
+part exceeds $Z^{\mu}$ is at most $(4N+4Z)/\mu$, because the product of these smooth parts divides
+$N!$ and hence, by Legendre's formula, a power of $Z!$. For \ref{G3} and \ref{G4} the only
+information on primes is Chebyshev's bound
+$\#\{t<p\le 2t\}\cdot\lfloor\log_2t\rfloor\le 2t$, which is proved in the development from
+$\prod_{t<p\le 2t}p\mid\binom{2t}{t}$. In \ref{G4} the sum over $R$ is bounded by counting, for each
+integer, its squarefree divisors with all prime factors $\ge Z$.
+\item In Proposition~\ref{prop:medium} any prime factor $P\ge Z$ of $n$ is used, not necessarily
+the largest.
+\item In Lemma~\ref{lem:small}(ii) the Chinese remainder theorem is replaced by Legendre's sieve,
+proved by induction on the set of primes.
+\item The constants are different. The formal counterpart of Proposition~\ref{prop:dyadic} is the
+bound $(80/m+12\,C\,m^2/K)\,N$ for the number of $n\le N$ with $r^2\mid s(n)$ for some prime $r>K$,
+valid for $N\ge N_0(m,K)$.
+\end{itemize}
+
+\subsection*{What is not formalized}
+The two hypotheses: the Brun--Titchmarsh inequality and Dirichlet's theorem in the form above. At
+the time of writing Mathlib contains Dirichlet's theorem on primes in arithmetic progressions, but
+not in this quantitative form, and it does not contain the Brun--Titchmarsh inequality. Also not
+formalized are the second assertion of Corollary~\ref{cor:psr} (the density $1/\zeta(k)$) and the
+remarks of Section~\ref{sec:remarks}. Because of the differences listed above, the formal
+development does not check the printed estimates that rest on Lemma~\ref{lem:mertens}, nor the
+specific constants of Lemma~\ref{lem:exc}, of Propositions~\ref{prop:large}--\ref{prop:dyadic} and
+of Theorem~\ref{thm:tail}; it checks that the theorems follow from the two hypotheses by an argument
+with the same structure.
+
+\subsection*{How it was checked}
+\begin{sloppypar}
+The development (about $4600$ lines in $22$ files, and a root file that imports them) compiles with
+Lean~4.37.0 and Mathlib at the tag
+\lean{v4.37.0} (commit \lean{b19a33db3379}). It contains no \lean{sorry} and declares no axioms. For
+the theorems of Table~\ref{tab:lean} and the lemmas they rest on ($45$ theorems in all) the command
+\lean{\#print axioms} reports no axioms other than the three standard ones, \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. All the compiled modules were replayed with
+\lean{leanchecker}. In addition, these theorems, the formal statements, the two hypotheses and all
+the declarations they depend on ($12886$ declarations, most of them from Mathlib) were exported with
+\lean{lean4export}~3.1.0 and checked by the independent type checker \lean{nanoda}~0.4.31, with only
+the three axioms above permitted; it reported no errors.
+\end{sloppypar}
+
+A formal proof certifies that the formal statements follow from the axioms and the stated
+hypotheses. It does not certify that the statements say what the paper says; the definitions in the
+files \lean{Basic} and \lean{Statements}, and the two hypotheses, are short and are meant to be read.
+
+\section*{Statement of AI usage}
+
+This paper comes out of the author's research on aliquot sequences, which he directs and carries
+out with AI assistants. The problem treated here came up in that research, and the AI system that
+found the proof, \proofmodel, worked from the author's questions and from his intuitions about
+aliquot sequences. The proof itself, meaning the area argument, the choice of $A$ and the estimates
+that follow, was found and first written down by that system. It was then audited step by
+step, tested numerically at the level of its individual lemmas, and rewritten in the present form
+with Claude (Anthropic; model Claude Fable~5.2), which also wrote the Lean formalization described
+in Section~\ref{sec:lean}. A further independent reading was made with \secondreader; it
+led to several clarifications in Sections~\ref{sec:choice} and~\ref{sec:tail}. The search of the
+literature was also AI-assisted.
+
+At the time of writing, no human expert has refereed the argument, and the author is circulating it
+for that purpose. The author takes responsibility for the content of this paper. His own
+contribution is the direction of the research and the questions and intuitions from which the AI
+system started; he does not claim to have devised the technical argument.
+
+\begin{thebibliography}{BCDDT24}
+
+\bibitem[AE44]{AE44}
+L.~Alaoglu and P.~Erd\H{o}s, \emph{A conjecture in elementary number theory}, Bull. Amer. Math.
+Soc. \textbf{50} (1944), 881--882.
+
+\bibitem[BCDDT24]{BCDDT24}
+K.~Benli, G.~Cesana, C.~Dartyge, C.~Dombrowsky, and L.~Thompson, \emph{Sums of proper divisors
+with missing digits}, in: Women in Numbers Europe IV: Research Directions in Number Theory,
+Assoc. Women Math. Ser., vol.~32, Springer, Cham, 2024, pp.~93--110.
+
+\bibitem[dMU21]{dMU21}
+L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in:
+Automated Deduction -- CADE~28, Lecture Notes in Comput. Sci., vol.~12699, Springer, Cham, 2021,
+pp.~625--635.
+
+\bibitem[EGPS90]{EGPS90}
+P.~Erd\H{o}s, A.~Granville, C.~Pomerance, and C.~Spiro, \emph{On the normal behavior of the
+iterates of some arithmetic functions}, in: Analytic Number Theory (Allerton Park, IL, 1989),
+Progr. Math., vol.~85, Birkh\"auser Boston, Boston, MA, 1990, pp.~165--204.
+
+\bibitem[LP15]{LP15}
+F.~Luca and C.~Pomerance, \emph{The range of the sum-of-proper-divisors function}, Acta Arith.
+\textbf{168} (2015), 187--199.
+
+\bibitem[MC20]{mathlib20}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN
+International Conference on Certified Programs and Proofs (CPP~2020), ACM, New York, 2020,
+pp.~367--381.
+
+\bibitem[MV73]{MV73}
+H.~L. Montgomery and R.~C. Vaughan, \emph{The large sieve}, Mathematika \textbf{20} (1973),
+119--134.
+
+\bibitem[MV07]{MV07}
+H.~L. Montgomery and R.~C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory},
+Cambridge Stud. Adv. Math., vol.~97, Cambridge Univ. Press, Cambridge, 2007.
+
+\bibitem[Pol14]{Pol14}
+P.~Pollack, \emph{Some arithmetic properties of the sum of proper divisors and the sum of prime
+divisors}, Illinois J. Math. \textbf{58} (2014), 125--147.
+
+\bibitem[Pol26]{Pol26}
+P.~Pollack, \emph{Amicable numbers}, preprint, 2026, arXiv:2610.05661.
+
+\bibitem[PPT18]{PPT18}
+P.~Pollack, C.~Pomerance, and L.~Thompson, \emph{Divisor-sum fibers}, Mathematika \textbf{64}
+(2018), 330--342.
+
+\bibitem[PSR22]{PSR22}
+P.~Pollack and A.~Singha~Roy, \emph{Powerfree sums of proper divisors}, Colloq. Math. \textbf{168}
+(2022), 287--295.
+
+\bibitem[Wir59]{Wir59}
+E.~Wirsing, \emph{Bemerkung zu der Arbeit \"uber vollkommene Zahlen}, Math. Ann. \textbf{137}
+(1959), 316--318.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,46 @@
+{
+    "export_file_path": "export.ndjson",
+    "use_stdin": false,
+    "num_threads": 2,
+    "stack_size_bytes": 268435456,
+    "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "pp_declars": [
+        "PowerfreeAliquot.s",
+        "PowerfreeAliquot.powerfulPart",
+        "PowerfreeAliquot.IsPowerFree",
+        "PowerfreeAliquot.mainExceptions",
+        "PowerfreeAliquot.conjectureExceptions",
+        "PowerfreeAliquot.tailSet",
+        "PowerfreeAliquot.MainTheorem",
+        "PowerfreeAliquot.PollackSinghaRoyConjecture",
+        "PowerfreeAliquot.TailEstimate",
+        "PowerfreeAliquot.BrunTitchmarsh",
+        "PowerfreeAliquot.DirichletDivergence",
+        "PowerfreeAliquot.ChebyshevDyadic",
+        "PowerfreeAliquot.chebyshevDyadic",
+        "PowerfreeAliquot.card_le_of_det",
+        "PowerfreeAliquot.card_mul_sq_le",
+        "PowerfreeAliquot.exists_selection_finset",
+        "PowerfreeAliquot.exists_factorization",
+        "PowerfreeAliquot.card_good_large_primes_le",
+        "PowerfreeAliquot.card_medium_primes_le",
+        "PowerfreeAliquot.tail_bound",
+        "PowerfreeAliquot.tailEstimate_of_brunTitchmarsh",
+        "PowerfreeAliquot.mainTheorem_of_hypotheses",
+        "PowerfreeAliquot.conjecture_of_hypotheses",
+        "PowerfreeAliquot.conjecture_of_mainTheorem"
+    ],
+    "pp_to_stdout": true,
+    "pp_options": {
+        "proofs": false,
+        "width": 100
+    },
+    "print_success_message": true
+}

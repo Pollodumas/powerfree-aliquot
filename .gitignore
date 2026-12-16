@@ -1,0 +1,19 @@
+# Lake build directory (compiled Lean and Mathlib)
+/.lake/
+
+# Export used for the independent kernel check (see verification/HOW_TO_REPRODUCE.txt)
+/export.ndjson
+
+# LaTeX by-products
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+/paper/*.synctex.gz
+
+# Python by-products
+__pycache__/
+
+# Editors and operating systems
+.DS_Store
+.vscode/

@@ -1,0 +1,274 @@
+def PowerfreeAliquot.s (n : Nat) : Nat := Finset.sum (Nat.properDivisors n) (fun (a : Nat) => a)
+
+def PowerfreeAliquot.powerfulPart (n : Nat) : Nat :=
+  Finset.prod
+    (Finset.filter (fun (p : Nat) => LE.le (OfNat.ofNat 2) (DFunLike.coe (Nat.factorization n) p))
+      (Nat.primeFactors n)) (fun (p : Nat) => HPow.hPow p (DFunLike.coe (Nat.factorization n) p))
+
+def PowerfreeAliquot.IsPowerFree (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (p : Nat), Nat.Prime p → Not (Dvd.dvd (HPow.hPow p n) a._@._internal._hyg.0)
+
+def PowerfreeAliquot.mainExceptions (n : Nat) : Finset Nat :=
+  Finset.filter
+    (fun (n : Nat) =>
+    Ne (PowerfreeAliquot.powerfulPart (PowerfreeAliquot.s n)) (PowerfreeAliquot.powerfulPart n))
+    (Finset.Icc (OfNat.ofNat 1) n)
+
+def PowerfreeAliquot.conjectureExceptions (k n : Nat) : Finset Nat :=
+  Finset.filter
+    (fun (n : Nat) =>
+    Not
+      (Iff (PowerfreeAliquot.IsPowerFree k n)
+        (PowerfreeAliquot.IsPowerFree k (PowerfreeAliquot.s n)))) (Finset.Icc (OfNat.ofNat 1) n)
+
+def PowerfreeAliquot.tailSet (k n : Nat) : Finset Nat :=
+  Finset.filter
+    (fun (n : Nat) =>
+    Exists
+      (fun (r : Nat) =>
+      And (Nat.Prime r)
+        (And (LT.lt k r) (Dvd.dvd (HPow.hPow r (OfNat.ofNat 2)) (PowerfreeAliquot.s n)))))
+    (Finset.Icc (OfNat.ofNat 1) n)
+
+def PowerfreeAliquot.MainTheorem :
+  Sort 0 :=
+  forall (M : Nat),
+  LT.lt (OfNat.ofNat 0) M → Exists
+    (fun (N₀ : Nat) =>
+    forall (N : Nat),
+    LE.le N₀ N → LE.le (HMul.hMul M (Finset.card (PowerfreeAliquot.mainExceptions N))) N)
+
+def PowerfreeAliquot.PollackSinghaRoyConjecture (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (M : Nat),
+  LT.lt (OfNat.ofNat 0) M → Exists
+    (fun (N₀ : Nat) =>
+    forall (N : Nat),
+    LE.le N₀ N → LE.le
+      (HMul.hMul M (Finset.card (PowerfreeAliquot.conjectureExceptions a._@._internal._hyg.0 N))) N)
+
+def PowerfreeAliquot.TailEstimate :
+  Sort 0 :=
+  Exists
+    (fun (C : Nat) =>
+    forall (K : Nat),
+    LE.le (OfNat.ofNat 2) K → Exists
+      (fun (N₀ : Nat) =>
+      forall (N : Nat),
+      LE.le N₀ N → LE.le
+        (HMul.hMul K (HPow.hPow (Finset.card (PowerfreeAliquot.tailSet K N)) (OfNat.ofNat 3)))
+        (HMul.hMul C (HPow.hPow N (OfNat.ofNat 3)))))
+
+def PowerfreeAliquot.BrunTitchmarsh (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (M a y : Nat),
+  LT.lt (OfNat.ofNat 0) M → Nat.Coprime a M → LE.le (HPow.hPow M (OfNat.ofNat 4)) y → LE.le
+    (HMul.hMul
+      (HMul.hMul
+        (Finset.card
+          (Finset.filter (fun (p : Nat) => And (Nat.Prime p) (Eq (HMod.hMod p M) (HMod.hMod a M)))
+            (Finset.Icc (OfNat.ofNat 1) y))) (Nat.totient M)) (Nat.log (OfNat.ofNat 2) y))
+    (HMul.hMul a._@._internal._hyg.0 y)
+
+def PowerfreeAliquot.DirichletDivergence :
+  Sort 0 :=
+  forall (q : Nat),
+  LT.lt (OfNat.ofNat 0) q → (forall (B : Nat),
+  Exists
+    (fun («𝓛» : Finset Nat) =>
+    And
+      (forall (ℓ : Nat),
+      Membership.mem «𝓛» ℓ → And (Nat.Prime ℓ)
+        (Dvd.dvd q (HAdd.hAdd ℓ (OfNat.ofNat 1))))
+      (LE.le (Nat.cast B)
+        (Finset.sum «𝓛» (fun (j : Nat) => HDiv.hDiv (OfNat.ofNat 1) (Nat.cast j))))))
+
+def PowerfreeAliquot.ChebyshevDyadic :
+  Sort 0 :=
+  forall (t : Nat),
+  LE.le
+    (HMul.hMul (Finset.card (Finset.filter Nat.Prime (Finset.Ioc t (HMul.hMul (OfNat.ofNat 2) t))))
+      (Nat.log (OfNat.ofNat 2) t)) (HMul.hMul (OfNat.ofNat 2) t)
+
+theorem PowerfreeAliquot.chebyshevDyadic : PowerfreeAliquot.ChebyshevDyadic := _
+
+theorem PowerfreeAliquot.card_le_of_det (S : Finset (Prod Int Int)) (U V D : Int)
+  (hD : LT.lt (OfNat.ofNat 0) D) (hU : LE.le (OfNat.ofNat 0) U) (hV : LE.le (OfNat.ofNat 0) V)
+  (hbox :
+    (forall (p : Prod Int Int),
+    Membership.mem S p → And (LT.lt (OfNat.ofNat 0) (Prod.fst p))
+      (And (LE.le (Prod.fst p) U)
+        (And (LT.lt (OfNat.ofNat 0) (Prod.snd p)) (LE.le (Prod.snd p) V)))))
+  (hdet :
+    (forall (p : Prod Int Int),
+    Membership.mem S p → (forall (q : Prod Int Int),
+    Membership.mem S q → Ne p q → And
+      (Ne (HSub.hSub (HMul.hMul (Prod.fst p) (Prod.snd q)) (HMul.hMul (Prod.fst q) (Prod.snd p)))
+        (OfNat.ofNat 0))
+      (Dvd.dvd D
+        (HSub.hSub (HMul.hMul (Prod.fst p) (Prod.snd q))
+          (HMul.hMul (Prod.fst q) (Prod.snd p))))))) :
+  LE.le (HMul.hMul (HSub.hSub (Nat.cast (Finset.card S)) (OfNat.ofNat 1)) D)
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) U) V) :=
+  _
+
+theorem PowerfreeAliquot.card_mul_sq_le :
+  forall {r B U V : Nat},
+  Nat.Prime r → Not (Dvd.dvd r (DFunLike.coe (ArithmeticFunction.sigma (OfNat.ofNat 1)) B)) →
+  (forall («𝒜» : Finset Nat),
+  (forall (A : Nat),
+    Membership.mem «𝒜» A → And (LT.lt (OfNat.ofNat 1) A)
+      (And (LE.le A U)
+        (And (Odd A)
+          (And (Squarefree A)
+            (And (Nat.Coprime A B)
+              (And (LE.le (PowerfreeAliquot.s A) V)
+                (Dvd.dvd (HPow.hPow r (OfNat.ofNat 2))
+                  (PowerfreeAliquot.s (HMul.hMul A B))))))))) →
+  LE.le (HMul.hMul (Finset.card «𝒜») (HPow.hPow r (OfNat.ofNat 2)))
+    (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) U) V) (HPow.hPow r (OfNat.ofNat 2)))) :=
+  _
+
+theorem PowerfreeAliquot.exists_selection_finset (P : Finset Nat) (a b : Rat)
+  (hP : (forall (p : Nat), Membership.mem P p → LE.le (OfNat.ofNat 2) p))
+  (ha : LE.le (OfNat.ofNat 1) a) (hne : Finset.Nonempty P)
+  (hmass :
+    (forall (q : Nat),
+    Membership.mem P q → LT.lt a (Finset.prod (Finset.erase P q) (fun (p : Nat) => Nat.cast p))))
+  (hgap :
+    (forall (q : Nat),
+    Membership.mem P q → (forall (t : Nat),
+    Membership.mem P t → LT.lt t q → Not
+      (And
+        (LT.lt (HMul.hMul a (Nat.cast q))
+          (HMul.hMul b
+            (Finset.prod (Finset.filter (fun (p : Nat) => And (LE.le t p) (LT.lt p q)) P)
+              (fun (p : Nat) => Nat.cast p))))
+        (LT.lt
+          (HMul.hMul a
+            (Finset.prod (Finset.filter (fun (p : Nat) => And (LE.le t p) (LT.lt p q)) P)
+              (fun (p : Nat) => Nat.cast p))) (HMul.hMul b (Nat.cast q))))))) :
+  Exists
+    (fun (J : Finset Nat) =>
+    And (LE.le J P)
+      (Exists
+        (fun (l : Nat) =>
+        And (Membership.mem J l)
+          (And (forall (p : Nat), Membership.mem J p → LE.le l p)
+            (And (LT.lt b (Finset.prod J (fun (p : Nat) => Nat.cast p)))
+              (LE.le (Finset.prod (Finset.erase J l) (fun (p : Nat) => Nat.cast p)) a)))))) :=
+  _
+
+theorem PowerfreeAliquot.exists_factorization :
+  forall {Z Y₁ Y₂ Θ «Ω» κ β γ n r : Nat},
+  LT.lt (OfNat.ofNat 2) Z → LE.le (HMul.hMul (OfNat.ofNat 2) κ) Z → LT.lt (OfNat.ofNat 0)
+      γ →
+  LT.lt (OfNat.ofNat 1) Θ → LE.le (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) κ) β) γ)
+      «Ω» →
+  PowerfreeAliquot.IsGood Z Y₁ Y₂ Θ «Ω» n → LE.le
+      (Finset.card (PowerfreeAliquot.largePrimes Z n)) κ →
+  LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 2) κ) γ) r → LE.le (HMul.hMul r β) Y₂ → LE.le
+      (HMul.hMul Y₁ r) (HMul.hMul Θ (HMul.hMul (HMul.hMul (OfNat.ofNat 2) κ) γ)) →
+  Exists
+    (fun (A : Nat) =>
+    Exists
+      (fun (B : Nat) =>
+      And (Eq n (HMul.hMul A B))
+        (And (LT.lt (OfNat.ofNat 1) A)
+          (And (Odd A)
+            (And (Squarefree A)
+              (And (Nat.Coprime A B)
+                (And (LT.lt (HMul.hMul r β) A)
+                  (LE.le (HMul.hMul (PowerfreeAliquot.s A) γ) r)))))))) :=
+  _
+
+theorem PowerfreeAliquot.card_good_large_primes_le :
+  forall {N Z Y₁ Y₂ Θ «Ω» κ β γ R₁ R₂ : Nat},
+  LT.lt (OfNat.ofNat 2) Z → LE.le (HMul.hMul (OfNat.ofNat 2) κ) Z → LT.lt (OfNat.ofNat 0)
+      β →
+  LT.lt (OfNat.ofNat 0) γ → LT.lt (OfNat.ofNat 1) Θ → LE.le
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) κ) β) γ) «Ω» →
+  LT.lt (OfNat.ofNat 0) R₁ → LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 2) κ) γ) R₁ → LT.lt
+      (HMul.hMul N (Nat.log (OfNat.ofNat 2) N))
+      (HPow.hPow (HAdd.hAdd R₂ (OfNat.ofNat 1)) (OfNat.ofNat 2)) →
+  LE.le (HMul.hMul R₂ β) Y₂ → LE.le (HMul.hMul Y₁ R₂)
+      (HMul.hMul Θ (HMul.hMul (HMul.hMul (OfNat.ofNat 2) κ) γ)) →
+  LT.lt N (HPow.hPow Z (HAdd.hAdd κ (OfNat.ofNat 1))) → (forall (S : Finset Nat),
+  (forall (n : Nat),
+    Membership.mem S n → And (LE.le (OfNat.ofNat 2) n)
+      (And (LE.le n N)
+        (And (PowerfreeAliquot.IsGood Z Y₁ Y₂ Θ «Ω» n)
+          (Exists
+            (fun (r : Nat) =>
+            And (Nat.Prime r)
+              (And (LE.le R₁ r)
+                (Dvd.dvd (HPow.hPow r (OfNat.ofNat 2)) (PowerfreeAliquot.s n)))))))) →
+  LE.le (Finset.card S) (PowerfreeAliquot.largePrimeBound N R₁ β γ)) :=
+  _
+
+theorem PowerfreeAliquot.card_medium_primes_le :
+  forall {N Z K R₁ C : Nat},
+  PowerfreeAliquot.BrunTitchmarsh C → LE.le (OfNat.ofNat 2) Z → LE.le
+      (HPow.hPow R₁ (OfNat.ofNat 8)) Z →
+  LE.le (OfNat.ofNat 1) K → (forall (S : Finset Nat),
+  (forall (n : Nat),
+    Membership.mem S n → And (LE.le (OfNat.ofNat 1) n)
+      (And (LE.le n N)
+        (And
+          (forall (p : Nat),
+          Nat.Prime p → LE.le Z p → Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2)) n))
+          (And (Finset.Nonempty (PowerfreeAliquot.largePrimes Z n))
+            (Exists
+              (fun (r : Nat) =>
+              And (Nat.Prime r)
+                (And (LT.lt K r)
+                  (And (LT.lt r R₁)
+                    (Dvd.dvd (HPow.hPow r (OfNat.ofNat 2)) (PowerfreeAliquot.s n)))))))))) →
+  LE.le (Nat.cast (Finset.card S))
+    (HDiv.hDiv
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (Nat.cast C)) (Nat.cast N))
+        (HAdd.hAdd (Nat.cast (Nat.log (OfNat.ofNat 2) N)) (OfNat.ofNat 1)))
+      (HMul.hMul (Nat.cast K) (Nat.cast (Nat.log (OfNat.ofNat 2) Z))))) :=
+  _
+
+theorem PowerfreeAliquot.tail_bound :
+  forall {C : Nat},
+  PowerfreeAliquot.BrunTitchmarsh C → (forall (m K : Nat),
+  LE.le (OfNat.ofNat 8) m → LE.le (OfNat.ofNat 1) K → Exists
+    (fun (N₀ : Nat) =>
+    forall (N : Nat),
+    LE.le N₀ N → LE.le (Nat.cast (Finset.card (PowerfreeAliquot.tailSet K N)))
+      (HMul.hMul
+        (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 80) (Nat.cast m))
+          (HDiv.hDiv
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 12) (Nat.cast C))
+              (HPow.hPow (Nat.cast m) (OfNat.ofNat 2))) (Nat.cast K))) (Nat.cast N)))) :=
+  _
+
+theorem PowerfreeAliquot.tailEstimate_of_brunTitchmarsh :
+  forall {C : Nat}, PowerfreeAliquot.BrunTitchmarsh C → PowerfreeAliquot.TailEstimate :=
+  _
+
+theorem PowerfreeAliquot.mainTheorem_of_hypotheses :
+  forall {C : Nat},
+  PowerfreeAliquot.BrunTitchmarsh C → PowerfreeAliquot.DirichletDivergence →
+  PowerfreeAliquot.MainTheorem :=
+  _
+
+theorem PowerfreeAliquot.conjecture_of_hypotheses :
+  forall {C : Nat},
+  PowerfreeAliquot.BrunTitchmarsh C → PowerfreeAliquot.DirichletDivergence → (forall (k : Nat),
+  LE.le (OfNat.ofNat 2) k → PowerfreeAliquot.PollackSinghaRoyConjecture k) :=
+  _
+
+theorem PowerfreeAliquot.conjecture_of_mainTheorem (h : PowerfreeAliquot.MainTheorem) (k : Nat)
+  (hk : LE.le (OfNat.ofNat 2) k) :
+  PowerfreeAliquot.PollackSinghaRoyConjecture k :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 12886 declarations with no errors

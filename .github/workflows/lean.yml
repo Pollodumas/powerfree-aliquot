@@ -1,0 +1,23 @@
+name: Lean build and axiom audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs the toolchain of `lean-toolchain`, downloads the compiled Mathlib and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+
+      - name: Axiom audit
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 scripts/check_axioms.py

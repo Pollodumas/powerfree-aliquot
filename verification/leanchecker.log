@@ -1,0 +1,6 @@
+$ lake env leanchecker PowerfreeAliquot PowerfreeAliquot.Imports PowerfreeAliquot.Basic PowerfreeAliquot.Slopes PowerfreeAliquot.Area PowerfreeAliquot.Counting PowerfreeAliquot.Selection PowerfreeAliquot.Reductions PowerfreeAliquot.Statements PowerfreeAliquot.Corollary PowerfreeAliquot.LargePrimes PowerfreeAliquot.SelectionFinset PowerfreeAliquot.Choice PowerfreeAliquot.Sums PowerfreeAliquot.PropLarge PowerfreeAliquot.Exceptional PowerfreeAliquot.MediumPrimes PowerfreeAliquot.Chebyshev PowerfreeAliquot.Tail PowerfreeAliquot.Parameters PowerfreeAliquot.SmallPrimes PowerfreeAliquot.Main PowerfreeAliquot.Audit 
+
+real	1m11.005s
+user	0m20.608s
+sys	0m35.603s
+exit code: 0

@@ -182,4 +182,7 @@ date of the version used.
 
 ## License
 
-Not chosen yet.  The author should add a license before making this repository public.
+Copyright 2026 Joaquín Paz Marchese.
+
+The Lean development and the scripts are released under the Apache License, Version 2.0; see
+`LICENSE`.  The manuscript in `paper/` is not covered by that license.

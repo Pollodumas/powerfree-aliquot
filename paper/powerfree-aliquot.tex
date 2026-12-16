@@ -730,7 +730,8 @@ $10^7\sum_{r>K}r^{-2}$ for $K=10$, $30$, $100$ and $300$, respectively.
 
 \begin{sloppypar}
 The proof has been formalized in Lean~4~\cite{dMU21} with Mathlib~\cite{mathlib20}, relative to two
-classical theorems. The source files accompany this paper. All the formal theorems are in the
+classical theorems. The source files are available at
+\url{https://github.com/Pollodumas/powerfree-aliquot} (tag \lean{v1.0}). All the formal theorems are in the
 namespace \lean{PowerfreeAliquot}. There, $s(n)$ is defined as the sum of the elements of
 \lean{n.properDivisors}, and $\sigma$ is Mathlib's \lean{ArithmeticFunction.sigma 1}.
 \end{sloppypar}
@@ -865,7 +866,7 @@ files \lean{Basic} and \lean{Statements}, and the two hypotheses, are short and 
 \section*{Statement of AI usage}
 
 This paper comes out of the author's research on aliquot sequences, which he directs and carries
-out with AI assistants. The problem treated here came up in that research, and the AI system that
+out with AI assistants. The author has no formal training in mathematics. The problem treated here came up in that research, and the AI system that
 found the proof, \proofmodel, worked from the author's questions and from his intuitions about
 aliquot sequences. The proof itself, meaning the area argument, the choice of $A$ and the estimates
 that follow, was found and first written down by that system. It was then audited step by

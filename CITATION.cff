@@ -7,8 +7,11 @@ authors:
     given-names: "Joaquín"
     email: "joaquin.pazmarchese@gmail.com"
     country: "UY"
-version: "0.1.0"
+    orcid: "https://orcid.org/0009-0007-2819-2365"
+version: "1.0"
 date-released: "2026-12-16"
+repository-code: "https://github.com/Pollodumas/powerfree-aliquot"
+license: Apache-2.0
 keywords:
   - "sum of proper divisors"
   - "aliquot function"
@@ -21,6 +24,7 @@ preferred-citation:
   authors:
     - family-names: "Paz Marchese"
       given-names: "Joaquín"
+      orcid: "https://orcid.org/0009-0007-2819-2365"
   year: 2026
   month: 12
   notes: "Manuscript, not peer reviewed. With a Lean 4 formalization relative to two classical theorems."
